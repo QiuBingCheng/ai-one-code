@@ -1,0 +1,407 @@
+/* ==========================================================================
+   ConfigAlignmentReview 專屬沙盒樣式表 (防全域 CSS 污染版本)
+   ========================================================================== */
+
+/* 1. 根沙盒容器：強制造型隔離，阻斷外部繼承 */
+.cfg-review-container {
+    box-sizing: border-box !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+    background-color: #f9fafb !important;
+    color: #1f2937 !important;
+    min-height: 100vh !important;
+    padding-bottom: 3rem !important;
+    line-height: 1.5 !important;
+    text-align: left !important;
+}
+
+/* 確保內部所有元件重置為 border-box */
+.cfg-review-container *, 
+.cfg-review-container *::before, 
+.cfg-review-container *::after {
+    box-sizing: border-box !important;
+}
+
+/* 2. 頂部工具列 */
+.cfg-header {
+    background: #ffffff !important;
+    border-bottom: 1px solid #e5e7eb !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 100 !important;
+    padding: 0 1.5rem !important;
+    height: 4rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+}
+
+.cfg-header-title {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+}
+
+.cfg-title-bar {
+    width: 4px !important;
+    height: 1.35rem !important;
+    background-color: #2563eb !important;
+    border-radius: 2px !important;
+}
+
+.cfg-header h1 {
+    font-size: 1.15rem !important;
+    font-weight: 700 !important;
+    color: #111827 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+}
+
+.cfg-sub-title {
+    font-size: 0.85rem !important;
+    font-weight: 400 !important;
+    color: #6b7280 !important;
+}
+
+.cfg-right-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 1.5rem !important;
+}
+
+/* 狀態標籤 */
+.cfg-badge-status {
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 0.25rem 0.75rem !important;
+    border-radius: 9999px !important;
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    border: 1px solid transparent !important;
+}
+.cfg-status-success { background-color: #ecfdf5 !important; color: #065f46 !important; border-color: #a7f3d0 !important; }
+.cfg-status-offline { background-color: #fffbeb !important; color: #92400e !important; border-color: #fde68a !important; }
+
+.cfg-dot {
+    width: 6px !important;
+    height: 6px !important;
+    background-color: #b45309 !important;
+    border-radius: 50% !important;
+    margin-right: 0.5rem !important;
+}
+.cfg-dot-active {
+    background-color: #10b981 !important;
+    animation: cfgPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite !important;
+}
+@keyframes cfgPulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+
+/* 按鈕主結構 */
+.cfg-btn-group { display: flex !important; gap: 0.5rem !important; }
+.cfg-btn {
+    padding: 0.5rem 1rem !important;
+    border-radius: 0.375rem !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    cursor: pointer !important;
+    transition: all 0.15s ease !important;
+    border: 1px solid transparent !important;
+    outline: none !important;
+}
+.cfg-btn-secondary { background: #ffffff !important; border-color: #d1d5db !important; color: #374151 !important; }
+.cfg-btn-secondary:hover { background: #f9fafb !important; border-color: #c5c9d1 !important; }
+.cfg-btn-primary { background: #2563eb !important; color: #ffffff !important; }
+.cfg-btn-primary:hover { background: #1d4ed8 !important; }
+.cfg-btn-disabled { background: #f3f4f6 !important; color: #9ca3af !important; border-color: #e5e7eb !important; cursor: not-allowed !important; }
+
+/* 3. 主版型架構 */
+.cfg-main {
+    max-width: 1280px !important;
+    margin: 1.25rem auto 0 !important;
+    padding: 0 1.5rem !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1.25rem !important;
+}
+
+/* 提示橫幅 */
+.cfg-alert-banner {
+    background-color: #fffbeb !important;
+    border-left: 4px solid #f59e0b !important;
+    padding: 0.875rem 1rem !important;
+    border-radius: 0 0.5rem 0.5rem 0 !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 0.75rem !important;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+}
+.cfg-alert-icon { font-size: 1.1rem !important; line-height: 1 !important; }
+.cfg-alert-text { margin: 0 !important; font-size: 0.85rem !important; color: #b45309 !important; font-weight: 500 !important; }
+
+/* 4. 卡片面板設計 */
+.cfg-card {
+    background: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 0.75rem !important;
+    padding: 1.25rem !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02) !important;
+}
+
+.cfg-card-header, .cfg-card-header-split {
+    border-bottom: 1px solid #f3f4f6 !important;
+    padding-bottom: 0.75rem !important;
+    margin-bottom: 1rem !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+}
+.cfg-card-header-split { justify-content: space-between !important; }
+.cfg-card-header-left { display: flex !important; align-items: center !important; gap: 0.5rem !important; }
+
+.cfg-card h2 {
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    color: #111827 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+.cfg-icon { font-size: 1.15rem !important; }
+
+/* 5. 響應式網格系統 */
+.cfg-grid-3 { display: grid !important; grid-template-columns: 1fr !important; gap: 0.75rem !important; }
+.cfg-grid-2 { display: grid !important; grid-template-columns: 1fr !important; gap: 1rem !important; }
+
+@media (min-width: 768px) {
+    .cfg-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    .cfg-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+/* 資訊小方塊 */
+.cfg-info-item {
+    background: #f9fafb !important;
+    border: 1px solid #f3f4f6 !important;
+    padding: 0.625rem 0.875rem !important;
+    border-radius: 0.5rem !important;
+}
+.cfg-info-label {
+    display: block !important;
+    font-size: 0.7rem !important;
+    font-weight: 700 !important;
+    color: #9ca3af !important;
+    text-transform: uppercase !important;
+    margin-bottom: 0.25rem !important;
+    letter-spacing: 0.05em !important;
+}
+.cfg-info-value { font-size: 0.875rem !important; font-weight: 500 !important; color: #111827 !important; }
+
+/* 6. JSON 區塊樣式修正 */
+.cfg-btn-sm {
+    padding: 0.35rem 0.75rem !important;
+    background: #f3f4f6 !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 0.375rem !important;
+    font-size: 0.75rem !important;
+    font-weight: 500 !important;
+    color: #4b5563 !important;
+    cursor: pointer !important;
+}
+.cfg-btn-sm:hover { background: #e5e7eb !important; }
+
+.cfg-code-box {
+    display: flex !important;
+    flex-direction: column !important;
+    border-radius: 0.5rem !important;
+    overflow: hidden !important;
+    border: 1px solid #e5e7eb !important;
+}
+.cfg-code-title {
+    padding: 0.5rem 1rem !important;
+    font-size: 0.8rem !important;
+    font-weight: 500 !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    border-bottom: 1px solid transparent !important;
+}
+.title-gray { background-color: #f3f4f6 !important; color: #374151 !important; border-color: #e5e7eb !important; }
+.title-blue { background-color: #eff6ff !important; color: #1e40af !important; border-color: #bfdbfe !important; }
+
+.cfg-tag-role {
+    font-size: 0.7rem !important;
+    background-color: #e5e7eb !important;
+    color: #4b5563 !important;
+    padding: 0.125rem 0.5rem !important;
+    border-radius: 9999px !important;
+    font-family: monospace !important;
+}
+.role-admin { background-color: #2563eb !important; color: #ffffff !important; }
+
+/* 💡 重寫 Pre 標籤，防止被公司全域樣式覆蓋 */
+.cfg-pre-block {
+    margin: 0 !important;
+    padding: 1rem !important;
+    background-color: #0d1117 !important; /* GitHub Dark 預設底色 */
+    max-height: 420px !important;
+    overflow: auto !important;
+    text-align: left !important;
+    border-radius: 0 0 0.5rem 0.5rem !important;
+}
+.cfg-pre-block code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+    font-size: 0.825rem !important;
+    line-height: 1.5 !important;
+    background: transparent !important;
+    padding: 0 !important;
+}
+
+/* 7. 三色數據看板 */
+.cfg-stat-box {
+    padding: 1rem !important;
+    border-radius: 0.75rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    border: 1px solid transparent !important;
+}
+.stat-green { background-color: #f0fdf4 !important; border-color: #bbf7d0 !important; }
+.stat-gray { background-color: #f8fafc !important; border-color: #e2e8f0 !important; }
+.stat-red { background-color: #fff5f5 !important; border-color: #fed7d7 !important; }
+
+.cfg-stat-label { font-size: 0.8rem !important; font-weight: 600 !important; margin: 0 !important; }
+.stat-green .cfg-stat-label { color: #166534 !important; }
+.stat-gray .cfg-stat-label { color: #475569 !important; }
+.stat-red .cfg-stat-label { color: #9b2c2c !important; }
+
+.cfg-stat-num { font-size: 1.75rem !important; font-weight: 700 !important; margin: 0.25rem 0 0 0 !important; line-height: 1 !important; }
+.stat-green .cfg-stat-num { color: #14532d !important; }
+.stat-gray .cfg-stat-num { color: #1e293b !important; }
+.stat-red .cfg-stat-num { color: #742a2a !important; }
+.cfg-stat-num span { font-size: 0.8rem !important; font-weight: 400 !important; }
+
+.cfg-stat-pct {
+    font-size: 0.8rem !important;
+    font-weight: 700 !important;
+    padding: 0.25rem 0.5rem !important;
+    border-radius: 9999px !important;
+}
+.pct-green { background-color: #22c55e !important; color: #ffffff !important; }
+.pct-gray { background-color: #e2e8f0 !important; color: #334155 !important; }
+.pct-red { background-color: #ef4444 !important; color: #ffffff !important; }
+
+/* 8. 數據表格防爆設計 */
+.cfg-table-wrapper {
+    overflow-x: auto !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 0.5rem !important;
+    background: #ffffff !important;
+}
+.cfg-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    margin: 0 !important;
+    font-size: 0.825rem !important;
+    background: #ffffff !important;
+}
+.cfg-table th {
+    background-color: #f9fafb !important;
+    color: #4b5563 !important;
+    font-weight: 600 !important;
+    padding: 0.75rem 1rem !important;
+    border-bottom: 1px solid #e5e7eb !important;
+    text-align: left !important;
+}
+.cfg-table td {
+    padding: 0.625rem 1rem !important;
+    border-bottom: 1px solid #e5e7eb !important;
+    color: #374151 !important;
+    background: transparent !important;
+}
+.cfg-table tr:hover td { background-color: #f9fafb !important; }
+.cfg-table-empty { padding: 2.5rem 0 !important; text-align: center !important; color: #9ca3af !important; font-weight: 500 !important; }
+
+.cfg-td-mono { font-family: monospace !important; font-weight: 600 !important; color: #111827 !important; }
+.cfg-td-time { font-family: monospace !important; font-size: 0.75rem !important; color: #6b7280 !important; }
+
+/* 表格內的動態標籤 */
+.cfg-table-badge {
+    display: inline-block !important;
+    padding: 0.15rem 0.5rem !important;
+    border-radius: 0.25rem !important;
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    border: 1px solid transparent !important;
+}
+.badge-success { background-color: #f0fdf4 !important; color: #15803d !important; border-color: #bbf7d0 !important; }
+.badge-warn { background-color: #f1f5f9 !important; color: #475569 !important; border-color: #cbd5e1 !important; }
+.badge-danger { background-color: #fff5f5 !important; color: #c53030 !important; border-color: #fed7d7 !important; }
+
+/* 9. 全螢幕彈窗沙盒 (Modal Sandbox) */
+.cfg-modal-overlay {
+    fixed: inset 0 !important;
+    position: fixed !important;
+    top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
+    background-color: rgba(15, 23, 42, 0.6) !important;
+    backdrop-filter: blur(4px) !important;
+    z-index: 2000 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 1rem !important;
+}
+.cfg-modal-window {
+    background: #ffffff !important;
+    border-radius: 1rem !important;
+    width: 100% !important;
+    max-width: 1400px !important;
+    height: 85vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+}
+.cfg-modal-header {
+    padding: 1rem 1.5rem !important;
+    background: #f8fafc !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+}
+.cfg-modal-header h3 { margin: 0 !important; font-size: 1rem !important; font-weight: 700 !important; color: #0f172a !important; }
+.cfg-modal-close {
+    background: transparent !important;
+    border: none !important;
+    font-size: 1.5rem !important;
+    font-weight: 600 !important;
+    color: #94a3b8 !important;
+    cursor: pointer !important;
+    padding: 0.25rem !important;
+    line-height: 1 !important;
+}
+.cfg-modal-close:hover { color: #334155 !important; }
+
+.cfg-modal-content {
+    flex: 1 !important;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+    padding: 1rem !important;
+    background-color: #f1f5f9 !important;
+    overflow: hidden !important;
+}
+@media (min-width: 1024px) {
+    .cfg-modal-content { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+.cfg-modal-pane-label {
+    display: block !important;
+    padding: 0.5rem 1rem !important;
+    background: #ffffff !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    color: #64748b !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+.cfg-modal-pane-label.text-blue { color: #2563eb !important; }
+.h-full { height: 100% !important; max-height: 100% !important; }

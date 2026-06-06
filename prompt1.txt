@@ -1,0 +1,44 @@
+# Role
+你是一個資深的前端網頁工程師，擅長建立乾淨、現代化、響應式（Responsive）且使用者體驗良好的單一 HTML 網頁（包含內嵌的 CSS 與 JavaScript）。
+
+# Task
+請幫我建立一個用於「設定檔調整確認（Config Alignment Review）」的 HTML 頁面。
+背景是：使用者填寫了系統的 JSON config，但因為寫得不好，管理員幫他優化了一版新的 config。我們需要透過這個網頁向使用者展示「基本資訊」、「新舊設定檔對比」以及「CSV 分析結果的差異」，以取得使用者的同意更新。
+
+# UI & Layout Requirements
+請使用現代化的 UI 框架（如 Tailwind CSS 經由 CDN 引入）來美化介面，整體版面由上至下分為三大區塊：
+
+## 1. 第一區塊：ORDER 基本資訊 (Basic Information)
+* 請使用卡片式（Card）或網格（Grid）佈局，以 **Label + Value** 的形式唯讀呈現。
+* 必須包含以下欄位：
+    * 廠區 (FAB)
+    * 訂單 ID (ORDER_ID)
+    * 訂單名稱 (ORDER_NAME)
+    * 管理員 (ADMIN)
+    * 使用者 (USER)
+    * 分類 (CATEGORY)
+
+## 2. 第二區塊：新舊 JSON 設定檔對比 (JSON Configuration Comparison)
+* **版面設計**：請使用**左右雙欄對比（Side-by-Side View）**，左邊為「原始設定檔 (Original JSON)」，右邊為「優化後設定檔 (Optimized JSON)」。
+* **滾輪與範圍**：因為 JSON 文字較長，這兩個區塊必須設定固定高度（例如 `max-h-[400px]`），並**加上獨立的垂直滾輪（overflow-y-auto）**。
+* **程式碼美化**：請使用等寬字型（Monospace），並有程式碼區塊的背景色（如深色主題或淺灰底），讓 JSON 易於閱讀。
+
+## 3. 第三區塊：CSV 分析結果差異 (CSV Analysis Results)
+* 請使用乾淨、有框線且標題明顯的**表格（Table）**來呈現偵測分析結果。
+* **欄位（Columns）**必須包含：
+    * 設備 ID (EQP_ID)
+    * 單位 (UNIT)
+    * 開始時間 (START_TIME)
+    * 結束時間 (END_TIME)
+    * 變更狀態 (CHANGE_STATUS)
+* **特別要求 (CHANGE_STATUS 視覺化)**：
+    * `CHANGE_STATUS` 欄位用來描述新舊設定產生的結果差異。
+    * 請根據不同的狀態值，使用不同的 **Badge（標籤）顏色** 顯著標示：
+        * 「多抓」：使用淺綠底深綠字（或成功意象）。
+        * 「少抓」：使用淺紅底深紅字（或警告/危險意象）。
+        * 「一致」：使用淺灰底深灰字（或中性意象）。
+
+# Technical Deliverables
+1. 請提供一個完整、獨立（Self-contained）的 `index.html` 檔案。
+2. 所有 CSS (Tailwind) 與 JavaScript 邏輯請直接內嵌在檔案中。
+3. 請在 JavaScript 中預填一組漂亮的**假資料（Mock Data）**，包含基本資訊、格式正確的 JSON 字串、以及含有「多抓/少抓/一致」各狀態的表格列，以便我可以直接開啟網頁預覽效果。

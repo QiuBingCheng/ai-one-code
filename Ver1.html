@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>設定檔調整確認 | Config Alignment Review</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 客製化滾輪樣式，讓程式碼區塊更好看 */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased min-h-screen pb-12">
+
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-3 h-6 bg-blue-600 rounded-sm"></div>
+                <h1 class="text-xl font-bold text-gray-900 tracking-tight">設定檔調整確認 <span class="text-sm font-normal text-gray-500 ml-2">Config Alignment Review</span></h1>
+            </div>
+            <div class="flex items-center space-x-3">
+                <button onclick="handleReject()" class="px-4 py-2 border border-gray-300 text-gray-700 text-sm font-medium rounded-lg hover:bg-gray-50 transition shadow-xs cursor-pointer">
+                    退回討論
+                </button>
+                <button onclick="handleApprove()" class="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition shadow-xs cursor-pointer">
+                    同意並更新
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 space-y-8">
+        
+        <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl shadow-xs">
+            <div class="flex">
+                <div class="flex-shrink-0">
+                    <svg class="h-5 w-5 text-amber-500" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                    </svg>
+                </div>
+                <div class="ml-3">
+                    <p class="text-sm text-amber-700 font-medium">
+                        提示：系統已根據您的原始設定檔進行優化（調整偵測閾值與過濾器），下方展示了新舊對比及模擬的 CSV 分析結果差異，請確認無誤後點擊上方按鈕更新。
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <section class="bg-white border border-gray-200 rounded-xl shadow-xs p-6">
+            <div class="border-b border-gray-100 pb-4 mb-5 flex items-center space-x-2">
+                <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                <h2 class="text-lg font-semibold text-gray-900">工單基本資訊 (Basic Information)</h2>
+            </div>
+            <div id="basic-info-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                </div>
+        </section>
+
+        <section class="bg-white border border-gray-200 rounded-xl shadow-xs p-6">
+            <div class="border-b border-gray-100 pb-4 mb-5 flex items-center space-x-2">
+                <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 00-2 2z"></path></svg>
+                <h2 class="text-lg font-semibold text-gray-900">JSON 設定檔對比 (JSON Configuration Comparison)</h2>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="flex flex-col">
+                    <div class="bg-gray-100 border border-gray-200 border-b-0 px-4 py-2 rounded-t-lg flex justify-between items-center">
+                        <span class="text-sm font-medium text-gray-700">原始設定檔 (Original JSON)</span>
+                        <span class="text-xs bg-gray-200 text-gray-600 px-2 py-0.5 rounded-full font-mono">User</span>
+                    </div>
+                    <pre class="bg-slate-900 text-slate-100 p-4 rounded-b-lg font-mono text-sm max-h-[400px] overflow-y-auto custom-scrollbar border border-slate-800 shadow-inner"><code id="original-json"></code></pre>
+                </div>
+                <div class="flex flex-col">
+                    <div class="bg-blue-50 border border-blue-100 border-b-0 px-4 py-2 rounded-t-lg flex justify-between items-center">
+                        <span class="text-sm font-medium text-blue-800">優化後設定檔 (Optimized JSON)</span>
+                        <span class="text-xs bg-blue-600 text-white px-2 py-0.5 rounded-full font-mono">Admin Recommended</span>
+                    </div>
+                    <pre class="bg-slate-900 text-slate-100 p-4 rounded-b-lg font-mono text-sm max-h-[400px] overflow-y-auto custom-scrollbar border border-slate-800 shadow-inner"><code id="optimized-json"></code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-white border border-gray-200 rounded-xl shadow-xs p-6">
+            <div class="border-b border-gray-100 pb-4 mb-5 flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 00-2 2z"></path></svg>
+                    <h2 class="text-lg font-semibold text-gray-900">CSV 分析結果差異 (CSV Analysis Results)</h2>
+                </div>
+                <div class="flex space-x-2 text-xs font-medium">
+                    <span class="px-2 py-1 bg-gray-100 text-gray-600 rounded-md">一致: <span id="count-consistent">0</span></span>
+                    <span class="px-2 py-1 bg-green-100 text-green-700 rounded-md">多抓: <span id="count-more">0</span></span>
+                    <span class="px-2 py-1 bg-red-100 text-red-700 rounded-md">少抓: <span id="count-less">0</span></span>
+                </div>
+            </div>
+            
+            <div class="overflow-x-auto border border-gray-200 rounded-lg">
+                <table class="min-w-full divide-y divide-gray-200 text-sm">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left font-semibold text-gray-600 tracking-wider">設備 ID (EQP_ID)</th>
+                            <th scope="col" class="px-6 py-3 text-left font-semibold text-gray-600 tracking-wider">單位 (UNIT)</th>
+                            <th scope="col" class="px-6 py-3 text-left font-semibold text-gray-600 tracking-wider">開始時間 (START_TIME)</th>
+                            <th scope="col" class="px-6 py-3 text-left font-semibold text-gray-600 tracking-wider">結束時間 (END_TIME)</th>
+                            <th scope="col" class="px-6 py-3 text-center font-semibold text-gray-600 tracking-wider w-32">變更狀態 (CHANGE_STATUS)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="csv-table-body" class="bg-white divide-y divide-gray-200 text-gray-700">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // 1. 預填 Mock Data
+        const mockData = {
+            basicInfo: {
+                FAB: "FAB12_P6",
+                ORDER_ID: "ORD-20260606-0089",
+                ORDER_NAME: "Inline_Defect_FineTune_v2",
+                ADMIN: "Alex Chen (Senior DevOps)",
+                USER: "Kevin Wang (Automation Engineer)",
+                CATEGORY: "Defect Detection Optimization"
+            },
+            originalJson: {
+                "config_version": "1.0.0",
+                "target_device_group": "EQP_ARRAY_A",
+                "detection_parameters": {
+                    "scan_interval_seconds": 60,
+                    "voltage_threshold_mv": 500,
+                    "enable_deep_inspection": false,
+                    "ignore_minor_fluctuations": true
+                },
+                "notification_list": ["kevin.wang@company.com"]
+            },
+            optimizedJson: {
+                "config_version": "1.1.0-optimized",
+                "target_device_group": "EQP_ARRAY_A",
+                "detection_parameters": {
+                    "scan_interval_seconds": 30,
+                    "voltage_threshold_mv": 350,
+                    "enable_deep_inspection": true,
+                    "ignore_minor_fluctuations": false
+                },
+                "optimization_flags": {
+                    "reason": "Lowered threshold to capture transient voltage drops under 400mv.",
+                    "cache_results": true,
+                    "auto_recovery_retry": 3
+                },
+                "notification_list": ["kevin.wang@company.com", "alex.chen@company.com"]
+            },
+            csvAnalysis: [
+                { EQP_ID: "EQP-ARR-01", UNIT: "UNIT-A2", START_TIME: "2026-06-06 08:00:12", END_TIME: "2026-06-06 08:15:45", CHANGE_STATUS: "一致" },
+                { EQP_ID: "EQP-ARR-01", UNIT: "UNIT-B1", START_TIME: "2026-06-06 09:12:00", END_TIME: "2026-06-06 09:30:22", CHANGE_STATUS: "多抓" },
+                { EQP_ID: "EQP-ARR-02", UNIT: "UNIT-A1", START_TIME: "2026-06-06 10:05:54", END_TIME: "2026-06-06 10:11:02", CHANGE_STATUS: "一致" },
+                { EQP_ID: "EQP-ARR-03", UNIT: "UNIT-C4", START_TIME: "2026-06-06 11:45:30", END_TIME: "2026-06-06 12:00:00", CHANGE_STATUS: "少抓" },
+                { EQP_ID: "EQP-ARR-04", UNIT: "UNIT-B2", START_TIME: "2026-06-06 13:22:11", END_TIME: "2026-06-06 13:55:40", CHANGE_STATUS: "多抓" },
+                { EQP_ID: "EQP-ARR-04", UNIT: "UNIT-B2", START_TIME: "2026-06-06 14:10:00", END_TIME: "2026-06-06 14:15:30", CHANGE_STATUS: "一致" }
+            ]
+        };
+
+        // 2. 頁面初始化渲染
+        window.addEventListener('DOMContentLoaded', () => {
+            renderBasicInfo();
+            renderJsonComparison();
+            renderCsvTable();
+        });
+
+        // 渲染第一區塊：ORDER 基本資訊
+        function renderBasicInfo() {
+            const container = document.getElementById('basic-info-grid');
+            const fields = [
+                { key: 'FAB', label: '廠區 (FAB)' },
+                { key: 'ORDER_ID', label: '訂單 ID (ORDER_ID)' },
+                { key: 'ORDER_NAME', label: '訂單名稱 (ORDER_NAME)' },
+                { key: 'ADMIN', label: '管理員 (ADMIN)' },
+                { key: 'USER', label: '使用者 (USER)' },
+                { key: 'CATEGORY', label: '分類 (CATEGORY)' }
+            ];
+
+            container.innerHTML = fields.map(field => `
+                <div class="bg-gray-50 border border-gray-100 p-4 rounded-xl">
+                    <span class="block text-xs font-semibold text-gray-400 tracking-wider uppercase mb-1">${field.label}</span>
+                    <span class="text-sm font-medium text-gray-900">${mockData.basicInfo[field.key] || 'N/A'}</span>
+                </div>
+            `).join('');
+        }
+
+        // 渲染第二區塊：JSON 對比
+        function renderJsonComparison() {
+            document.getElementById('original-json').textContent = JSON.stringify(mockData.originalJson, null, 2);
+            document.getElementById('optimized-json').textContent = JSON.stringify(mockData.optimizedJson, null, 2);
+        }
+
+        // 渲染第三區塊：CSV 表格與動態 Badge 顏色
+        function renderCsvTable() {
+            const tbody = document.getElementById('csv-table-body');
+            let consistentCount = 0, moreCount = 0, lessCount = 0;
+
+            tbody.innerHTML = mockData.csvAnalysis.map(row => {
+                // 根據狀態定義不同的 Tailwind Badge 樣式
+                let badgeClass = '';
+                if (row.CHANGE_STATUS === '多抓') {
+                    badgeClass = 'bg-green-50 text-green-700 border-green-200';
+                    moreCount++;
+                } else if (row.CHANGE_STATUS === '少抓') {
+                    badgeClass = 'bg-red-50 text-red-700 border-red-200';
+                    lessCount++;
+                } else {
+                    badgeClass = 'bg-gray-100 text-gray-600 border-gray-200';
+                    consistentCount++;
+                }
+
+                return `
+                    <tr class="hover:bg-gray-50 transition-colors">
+                        <td class="px-6 py-4 font-mono font-medium text-gray-900">${row.EQP_ID}</td>
+                        <td class="px-6 py-4 text-gray-600">${row.UNIT}</td>
+                        <td class="px-6 py-4 font-mono text-xs text-gray-500">${row.START_TIME}</td>
+                        <td class="px-6 py-4 font-mono text-xs text-gray-500">${row.END_TIME}</td>
+                        <td class="px-6 py-4 text-center">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold border ${badgeClass}">
+                                ${row.CHANGE_STATUS}
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            // 更新右上角統計數字
+            document.getElementById('count-consistent').textContent = consistentCount;
+            document.getElementById('count-more').textContent = moreCount;
+            document.getElementById('count-less').textContent = lessCount;
+        }
+
+        // 按鈕事件處理
+        function handleApprove() {
+            alert('✅ 您已同意此優化版本！系統即將進行設定檔部署更新。');
+        }
+
+        function handleReject() {
+            alert('❌ 已將此工單退回。請至討論區留下您建議調整的參數。');
+        }
+    </script>
+</body>
+</html>
