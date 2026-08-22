@@ -62,7 +62,7 @@ def should_trigger_batch(
     )
 
     print(
-        f"[MEMORY_CHECK] MAIN_MEMORY={parent_memory_gb}, ESTIMATED_TOTAL_MEMORY={estimated_total_memory_gb:.2f}, MEMORY_LIMIT={MAX_TOTAL_SYSTEM_GB}")
+        f"[MEMORY_CHECK] MAIN_MEMORY={parent_memory_gb:.2f}, ESTIMATED_TOTAL_MEMORY={estimated_total_memory_gb:.2f}, MEMORY_LIMIT={MAX_TOTAL_SYSTEM_GB:.2f}")
     print(
         f"[BATCH_SIZE_CHECK] BATCH_SIZE={len(waiting_batch)}, BATCH_LIMIT={EXECUTE_BATCH_SIZE}")
 
@@ -272,17 +272,25 @@ class Launcher:
                         for rule, _ in waiting_batch
                     }
 
+                    print(f"[MEMORY_PRE_BATCH] MAIN_MEMORY={get_memory():.2f}")
+
                     self.perform_batch(waiting_batch)
                     waiting_batch.clear()
 
                     for batch_eqp in batch_eqps:
                         del ept_results[batch_eqp]
                         del eqp_size_map[batch_eqp]
+                        gc.collect()
+
+                    print(
+                        f"[MEMORY_POST_BATCH] MAIN_MEMORY={get_memory():.2f}")
 
             # 處理剩餘 tasks
             if waiting_batch:
+                print(f"[MEMORY_PRE_BATCH] MAIN_MEMORY={get_memory():.2f}")
                 self.perform_batch(waiting_batch)
                 waiting_batch.clear()
+                print(f"[MEMORY_POST_BATCH] MAIN_MEMORY={get_memory():.2f}")
 
             # 明確釋放本 batch 的 EPT DataFrame
             del ept_results
